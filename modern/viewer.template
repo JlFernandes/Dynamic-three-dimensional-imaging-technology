@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动态三维成像技术 · 2016</title>
+<style>
+body{background:#091724;color:#ecf6ff;margin:6vw auto;width:min(92%,920px);font:16px/1.6 system-ui}small{color:#7ce2d2;letter-spacing:2px}h1{font-size:clamp(25px,5vw,46px);margin:.2em 0}p{color:#bed1df}button{background:#193349;color:white;border:0;padding:11px 16px;border-radius:20px;cursor:pointer;font-size:15px}button[aria-pressed=true]{background:#8be7d7;color:#092938}section{margin:20px 0}canvas,img{display:block;width:100%;border-radius:14px}canvas{background:#102638;touch-action:none;height:min(60vh,520px)}img{max-width:560px;margin:auto}input{width:45%;accent-color:#8be7d7}label{margin-right:20px}
+</style>
+<small>深圳大学 · 2016 / 结构光实验</small>
+<h1>动态三维成像技术</h1>
+<p>投影彩色条纹，识别条纹位置，再从偏移中恢复表面起伏。</p>
+<button id="ball" aria-pressed="true">小球运动</button> <button id="toy" aria-pressed="false">玩具点云</button>
+<section id="film"><img alt="小球三维曲面慢放" src="data:image/gif;base64,@GIF@"><p>原实验 100–990 帧，每隔 10 帧取一幅。按论文采集速率折算为四倍慢放。</p></section>
+<section id="model" hidden><canvas id="plot"></canvas><p>玩具实验 · 531 个原始坐标点。拖动旋转，颜色表示原始 Z 值，由蓝到黄逐渐升高。</p>
+<label>缩放 <input id="zoom" type="range" min="50" max="300" value="100"></label><button id="reset">复位</button></section>
+<script>
+const points=@POINTS@,el=id=>document.getElementById(id),c=el('plot'),ctx=c.getContext('2d');
+const ranges=[0,1,2].map(i=>{let v=points.map(p=>p[i]);return [Math.min(...v),Math.max(...v)]});
+let a=.35,b=.5,drag=null;
+function draw(){
+ if(!c.clientWidth)return;
+ let w=c.width=2*c.clientWidth,h=c.height=2*c.clientHeight,s=Math.min(w,h)*el('zoom').value/11500;
+ let projected=points.map(p=>{
+ let [x,y,z]=p.map((v,i)=>v-(ranges[i][0]+ranges[i][1])/2);
+ let u=x*Math.sin(a)+y*Math.cos(a);
+ return [w/2+s*(x*Math.cos(a)-y*Math.sin(a)),h/2-s*(z*Math.cos(b)+u*Math.sin(b)),u*Math.cos(b)-z*Math.sin(b),p[2]]});
+ for(let [x,y,d,z] of projected.sort((p,q)=>q[2]-p[2])){
+ ctx.fillStyle='hsl('+(215-3.3*z)+' 85% 65%)';ctx.beginPath();ctx.arc(x,y,Math.max(4,s*.52),0,7);ctx.fill()}
+}
+for(let id of ['ball','toy'])el(id).onclick=()=>{
+ el('film').hidden=id==='toy';el('model').hidden=id==='ball';
+ for(let k of ['ball','toy'])el(k).setAttribute('aria-pressed',k===id);draw()};
+c.onpointerdown=e=>{drag=e;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(drag){a+=(e.clientX-drag.clientX)/100;b+=(e.clientY-drag.clientY)/100;drag=e;draw()}};
+c.onlostpointercapture=()=>drag=null;
+el('zoom').oninput=draw;window.onresize=draw;el('reset').onclick=()=>{a=.35;b=.5;el('zoom').value=100;draw()};
+</script></html>
