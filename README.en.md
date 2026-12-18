@@ -4,6 +4,8 @@ Shenzhen University · Undergraduate project, 2016 · [中文](README.md)
 
 A camera captures projected stripes as a ball falls. Each three-stripe neighborhood identifies a position in the projected pattern. Calibration relates image coordinates to surface height.
 
+## How it works\n\n![Projected stripes, camera view and estimated height](modern/principle.gif)\n\nIllustration only. Follow the ball from left to right across the three synchronized views. Calibration converts stripe displacement relative to a flat reference into height.\n\n## Experimental replay
+
 | 2016 · Original surface | 2026-12-18 · Relative brightness |
 |---|---|
 | ![Original](modern/motion.gif) | ![New rendering](modern/relative.gif) |
