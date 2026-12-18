@@ -4,7 +4,11 @@ Shenzhen University · Undergraduate project, 2016 · [中文](README.md)
 
 A camera captures projected stripes as a ball falls. Each three-stripe neighborhood identifies a position in the projected pattern. Calibration relates image coordinates to surface height.
 
-![Reconstructed motion](modern/motion.gif)
+| 2016 · Original surface | 2026-12-18 · Relative brightness |
+|---|---|
+| ![Original](modern/motion.gif) | ![New rendering](modern/relative.gif) |
+
+The right panel renders intensity from archived overhead images. It has no metric depth scale. A separate test on eight held-out board heights gave a mean absolute Z error of **0.349 mm**. [Validation notes (Chinese)](modern/results.md)
 
 [Download the standalone viewer](https://github.com/JlFernandes/Dynamic-three-dimensional-imaging-technology/raw/refs/heads/master/modern/viewer.html) and open it locally. Select the second tab to rotate and zoom a separate 531-point toy scan.
 

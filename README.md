@@ -4,7 +4,13 @@
 
 一颗小球落下时，投在球面上的彩色条纹会随之弯曲。相机记录这些变化，程序通过相邻三条颜色识别每条条纹，再利用白板标定数据估计表面高度。下面是当年实验重建出的运动过程。
 
-![小球自由落体的三维曲面回放](modern/motion.gif)
+| 2016 · 毕设原始曲面 | 2026-12-18 · 俯视图重新绘制 |
+|---|---|
+| ![原始实验](modern/motion.gif) | ![相对亮度曲面](modern/relative.gif) |
+
+左侧回放当年的 MATLAB 曲面。右侧把同编号俯视图的亮度画成起伏，纵向没有毫米刻度。两边都使用历史实验结果。
+
+**新版算法实测** ｜ 另外从 13 张白板原始照片重新解码，留出 8 个高度验证，平均绝对高度误差 **0.349 mm**。[查看逐组结果和算法说明](modern/results.md)
 
 **[下载离线查看器](https://github.com/JlFernandes/Dynamic-three-dimensional-imaging-technology/raw/refs/heads/master/modern/viewer.html)** · [实验与源码导读](modern/guide.md) · [2018 年上传的原版](https://github.com/JlFernandes/Dynamic-three-dimensional-imaging-technology/tree/c5a1de5fbd53c4c031b6cb1f9f098c6897ffabf5)
 
